@@ -1,0 +1,124 @@
+{
+	"info": {
+		"_postman_id": "feb83fec-2c73-4325-80fe-335644b4b0fe",
+		"name": "api-booster",
+		"description": "Booster te ajuda a acompanhar sua carreira dentro da Casa.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17528536"
+	},
+	"item": [
+		{
+			"name": "v1",
+			"item": [
+				{
+					"name": "areas",
+					"item": [
+						{
+							"name": "Obter lista de áreas",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = pm.response.json();\r",
+											"\r",
+											"if (\r",
+											"    response.data &&\r",
+											"    Array.isArray(response.data) &&\r",
+											"    response.data.length > 0 &&\r",
+											"    response.data[0].idArea\r",
+											") {\r",
+											"    const idArea = response.data[0].idArea;\r",
+											"\r",
+											"    pm.environment.set(\"idArea\", idArea);\r",
+											"    // Alternativa:\r",
+											"    // pm.collectionVariables.set(\"idArea\", idArea);\r",
+											"\r",
+											"    console.log(\"idArea capturado com sucesso:\", idArea);\r",
+											"} else {\r",
+											"    console.warn(\"idArea não encontrado na resposta:\", response);\r",
+											"}\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "*/*"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/v1/areas",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"v1",
+										"areas"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "OK",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "*/*"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/v1/areas",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"v1",
+												"areas"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "text",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "*/*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"code\": 7076,\n  \"status\": \"string\",\n  \"data\": [\n    {\n      \"idArea\": \"string\",\n      \"nome\": \"string\",\n      \"foto\": \"string\"\n    },\n    {\n      \"idArea\": \"string\",\n      \"nome\": \"string\",\n      \"foto\": \"string\"\n    }\n  ],\n  \"errors\": [\n    {\n      \"codigoErro\": \"CODIGO_LOJA_INVALIDA\",\n      \"mensagemUsuario\": \"string\",\n      \"mensagemDesenvolvedor\": \"string\"\n    },\n    {\n      \"codigoErro\": \"CODIGO_LOJA_INVALIDA\",\n      \"mensagemUsuario\": \"string\",\n      \"mensagemDesenvolvedor\": \"string\"\n    }\n  ]\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api-dev-oci.casadoconstrutor.com.br/api-booster/"
+		}
+	]
+}
